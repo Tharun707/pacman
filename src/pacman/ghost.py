@@ -5,6 +5,7 @@ class Ghost:
         self.row = row
         self.col = col
         self.color = color
+        self.direction = (-1,0)
 
     def get_target(self,pacman_row,pacman_col):
         return(pacman_row,pacman_col)
