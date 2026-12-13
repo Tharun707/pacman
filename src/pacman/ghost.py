@@ -7,8 +7,8 @@ class Ghost:
         self.color = color
         self.direction = (-1,0)
 
-    def get_target(self,pacman_row,pacman_col):
-        return(pacman_row,pacman_col)
+    def get_target(self, pacman_row, pacman_col, pacman_dir=(0, 0)):
+        return (pacman_row, pacman_col)
 
     def choose_move(self, board, t_row, t_col):
         directions = [(-1, 0), (0, -1), (1, 0), (0, 1)]  # up, left, down, right
@@ -42,6 +42,10 @@ class Ghost:
         self.col += best_move[1]
         return (self.row, self.col)
                 
+class Pinky(Ghost):
+    def get_target(self, pacman_row, pacman_col, pacman_dir=(0, 0)):
+        dr, dc = pacman_dir  
+        return (pacman_row + 4 * dr, pacman_col + 4 * dc)
 
         
 
