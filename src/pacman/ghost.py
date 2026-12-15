@@ -46,8 +46,30 @@ class Pinky(Ghost):
     def get_target(self, pacman_row, pacman_col, pacman_dir=(0, 0)):
         dr, dc = pacman_dir  
         return (pacman_row + 4 * dr, pacman_col + 4 * dc)
+    
+     
+class Clyde(Ghost):
 
-        
+    def get_target(self, pacman_row, pacman_col, pacman_dir=(0, 0)):
 
+        distance = (self.row - pacman_row) ** 2 + (self.col - pacman_col) ** 2
 
+        if distance >= 64:
+            return (pacman_row, pacman_col)
 
+        return (11, 1)
+    
+
+class Inky(Ghost):
+
+    def get_target(self, pacman_row, pacman_col, pacman_dir, blinky):
+
+        dr, dc = pacman_dir
+
+        target_row = pacman_row + 2 * dr
+        target_col = pacman_col + 2 * dc
+
+        row_diff = target_row - blinky.row
+        col_diff = target_col - blinky.col
+
+        return (target_row + row_diff, target_col + col_diff)
